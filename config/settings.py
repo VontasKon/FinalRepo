@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'catalog' ,
     'orders' ,
     'analytics' ,
+    'gameplay' ,
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -131,3 +132,4 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+AUTH_USER_MODEL = 'accounts.User'
