@@ -1,0 +1,67 @@
+
+{% load static %}
+
+<footer class="text-white mt-auto py-5 site-footer">
+
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <a href="{% url 'catalog:index' %}"
+           class="text-white text-decoration-none d-inline-flex align-items-center mb-2">
+          <img src="{% static 'images/logo.png' %}"
+               width="60"
+               height="60"
+               class="me-3 rounded"
+               alt="D&D Shop logo">
+          <h5 class="mb-0">D&D Shop</h5>
+
+        </a>
+        <p class="small mb-0">
+          Your companion for every adventure.
+        </p>
+      </div>
+
+      <!-- Quick links -->
+      <div class="col-6 col-lg-3">
+
+        <h6 class="text-uppercase small fw-bold mb-3">
+          Quick Links:
+        </h6>
+
+        <ul class="list-unstyled small">
+          <li class="mb-2">
+            <a class="link-light text-decoration-none"
+               href="{% url 'catalog:index' %}">
+              Home
+            </a>
+          </li>
+
+          <!-- Shop link will be added later -->
+
+          <!-- Dice Roller link will be added later -->
+
+        </ul>
+      </div>
+
+      <!-- Product categories -->
+      <div class="col-6 col-lg-4">
+        <h6 class="text-uppercase small fw-bold mb-3">
+          Product Categories
+        </h6>
+        <ul class="list-unstyled small">
+
+          <li class="mb-2">Dice</li>
+
+          <li class="mb-2">Miniatures</li>
+
+          <li class="mb-2">Books</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-top border-white border-opacity-25 pt-3 mt-4 small">
+      &copy; {% now "Y" %} D&D Shop. All rights reserved. <!-- cool little trick to automate the copyright year changing-->
+    </div>
+  </div>
+</footer>

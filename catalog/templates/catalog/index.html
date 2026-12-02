@@ -1,0 +1,112 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+Home | D&D Shop
+{% endblock %}
+
+{% block content %}
+
+<!-- Homepage hero -->
+<section class="p-3 mb-4 text-white rounded-1 text-center site-hero">
+
+    <div class="container-fluid p-3">
+
+        <h1 class="display-5 fw-bold">
+            Welcome, Adventurer!
+        </h1>
+
+        <p class="fs-5 mt-3">
+            Everything you need for your next Dungeons and Dragons adventure.
+        </p>
+
+        <p>
+            Explore our collection of dice, miniatures and books.
+        </p>
+
+        <a href="#categories"
+           class="btn btn-light shadow-lg btn-lg mt-1">
+            Explore Categories
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Product categories -->
+<section class="container my-5" id="categories">
+
+    <h2 class="text-center mb-4">
+        Explore Our Categories
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- Dice -->
+        <div class="col-12 col-md-4">
+
+            <div class="card h-100 text-center shadow-sm p-3">
+
+                <div class="card-body">
+
+                    <h3 class="card-title">Dice</h3>
+
+                    <p class="card-text">
+                        Discover individual dice and complete dice sets
+                        for your next adventure.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Miniatures -->
+        <div class="col-12 col-md-4">
+
+            <div class="card h-100 text-center shadow-sm p-3">
+
+                <div class="card-body">
+
+                    <h3 class="card-title">Miniatures</h3>
+
+                    <p class="card-text">
+                        Explore heroes, monsters and fantasy terrain
+                        for your tabletop adventures.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Books -->
+        <div class="col-12 col-md-4">
+
+            <div class="card h-100 text-center shadow-sm p-3">
+
+                <div class="card-body">
+
+                    <h3 class="card-title">Books</h3>
+
+                    <p class="card-text">
+                        Discover rulebooks, adventures and campaign
+                        guides for players and Dungeon Masters.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
