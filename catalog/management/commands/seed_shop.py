@@ -4,13 +4,7 @@ from decimal import Decimal
 from django.core.management.base import BaseCommand
 from django.utils.text import slugify
 
-from catalog.models import (
-    Category,
-    Product,
-    DiceDetails,
-    MiniatureDetails,
-    BookDetails,
-)
+from catalog.models import Category, Product
 
 
 class Command(BaseCommand):
@@ -45,9 +39,7 @@ class Command(BaseCommand):
             self.style.SUCCESS('Main categories created.')
         )
 
-        # ----------------------------------
-        # 2. CREATE THE SUBCATEGORIES
-        # ----------------------------------
+
 
         subcategories = {
             'dice': [
@@ -347,6 +339,10 @@ class Command(BaseCommand):
 
 
 
+        # ----------------------------------
+        # 4. SAVE PRODUCTS
+        # ----------------------------------
+
         for item in products:
 
             product, created = Product.objects.update_or_create(
@@ -361,40 +357,6 @@ class Command(BaseCommand):
                     'is_active': True,
                 }
             )
-
-            if item['kind'] == 'dice':
-
-                DiceDetails.objects.update_or_create(
-                    product=product,
-                    defaults={
-                        'sides': item['sides'],
-                        'material': item['material'],
-                        'number_of_dice': item['number_of_dice'],
-                    }
-                )
-
-            elif item['kind'] == 'miniature':
-
-                MiniatureDetails.objects.update_or_create(
-                    product=product,
-                    defaults={
-                        'material': item['material'],
-                        'scale': item['scale'],
-                        'is_painted': item['is_painted'],
-                    }
-                )
-
-            elif item['kind'] == 'book':
-
-                BookDetails.objects.update_or_create(
-                    product=product,
-                    defaults={
-                        'author': item['author'],
-                        'publisher': item['publisher'],
-                        'isbn' : None,
-                        'page_count': item['page_count'],
-                    }
-                )
 
         self.stdout.write(
             self.style.SUCCESS(

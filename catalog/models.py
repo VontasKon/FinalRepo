@@ -1,7 +1,8 @@
 
+from django.conf import settings
 from django.db import models
 from django.utils.text import slugify
-from django.conf import settings
+
 
 class Category(models.Model):
 
@@ -31,7 +32,6 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name
-
 
 
 class Product(models.Model):
@@ -71,9 +71,7 @@ class Product(models.Model):
     )
 
     is_active = models.BooleanField(default=True)
-
     created_at = models.DateTimeField(auto_now_add=True)
-
     updated_at = models.DateTimeField(auto_now=True)
 
     def save(self, *args, **kwargs):
@@ -81,109 +79,15 @@ class Product(models.Model):
             self.slug = slugify(self.name)
 
         super().save(*args, **kwargs)
-
     def __str__(self):
         return self.name
-
-
-
-class DiceDetails(models.Model):
-
-    product = models.OneToOneField(
-        Product,
-        on_delete=models.CASCADE,
-        related_name='dice_details'
-    )
-
-    sides = models.PositiveIntegerField(
-        null=True,
-        blank=True
-    )
-
-    material = models.CharField(
-        max_length=100,
-        blank=True
-    )
-
-    number_of_dice = models.PositiveIntegerField(
-        default=1
-    )
-
-    def __str__(self):
-        return f'Dice details: {self.product.name}'
-
-
-
-class MiniatureDetails(models.Model):
-
-    product = models.OneToOneField(
-        Product,
-        on_delete=models.CASCADE,
-        related_name='miniature_details'
-    )
-
-    material = models.CharField(
-        max_length=100,
-        blank=True
-    )
-
-    scale = models.CharField(
-        max_length=50,
-        blank=True
-    )
-
-    is_painted = models.BooleanField(default=False)
-
-    def __str__(self):
-        return f'Miniature details: {self.product.name}'
-
-
-
-class BookDetails(models.Model):
-
-    product = models.OneToOneField(
-        Product,
-        on_delete=models.CASCADE,
-        related_name='book_details'
-    )
-
-    author = models.CharField(
-        max_length=150,
-        blank=True
-    )
-
-    publisher = models.CharField(
-        max_length=150,
-        blank=True
-    )
-
-    isbn = models.CharField(
-        max_length=20,
-        unique=True,
-        null=True,
-        blank=True
-    )
-
-    page_count = models.PositiveIntegerField(
-        null=True,
-        blank=True
-    )
-
-    def __str__(self):
-        return f'Book details: {self.product.name}'
-
-
-
-
-
+    
 class Review(models.Model):
-
     product = models.ForeignKey(
         Product,
         on_delete=models.CASCADE,
         related_name='reviews'
     )
-
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -191,15 +95,10 @@ class Review(models.Model):
     )
 
     rating = models.PositiveSmallIntegerField()
-
     title = models.CharField(max_length=150)
-
     comment = models.TextField()
-
     is_approved = models.BooleanField(default=False)
-
     created_at = models.DateTimeField(auto_now_add=True)
-
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -214,6 +113,5 @@ class Review(models.Model):
                 name='review_rating_between_1_and_5'
             )
         ]
-
     def __str__(self):
         return f'{self.product.name} - {self.rating}/5'

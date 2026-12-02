@@ -32,10 +32,10 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'accounts' ,
-    'campaigns' ,
-    'tasks' ,
     'catalog' ,
     'orders' ,
+    'tasks',
+    'campaigns', 
     'analytics' ,
     'gameplay' ,
     'django.contrib.admin',

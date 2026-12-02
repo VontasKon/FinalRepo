@@ -1,14 +1,6 @@
+
 from django.contrib import admin
-
-
-from .models import (
-    Category,
-    Product,
-    DiceDetails,
-    MiniatureDetails,
-    BookDetails,
-    Review,
-)
+from .models import Category, Product, Review
 
 
 @admin.register(Category)
@@ -21,9 +13,7 @@ class CategoryAdmin(admin.ModelAdmin):
     )
 
     list_filter = ('parent',)
-
     search_fields = ('name', 'description')
-
     prepopulated_fields = {
         'slug': ('name',)
     }
@@ -61,54 +51,6 @@ class ProductAdmin(admin.ModelAdmin):
         'updated_at',
     )
 
-
-@admin.register(DiceDetails)
-class DiceDetailsAdmin(admin.ModelAdmin):
-
-    list_display = (
-        'product',
-        'sides',
-        'material',
-        'number_of_dice',
-    )
-
-    search_fields = ('product__name',)
-
-
-@admin.register(MiniatureDetails)
-class MiniatureDetailsAdmin(admin.ModelAdmin):
-
-    list_display = (
-        'product',
-        'material',
-        'scale',
-        'is_painted',
-    )
-
-    list_filter = ('is_painted',)
-
-    search_fields = ('product__name',)
-
-
-@admin.register(BookDetails)
-class BookDetailsAdmin(admin.ModelAdmin):
-
-    list_display = (
-        'product',
-        'author',
-        'publisher',
-        'isbn',
-        'page_count',
-    )
-
-    search_fields = (
-        'product__name',
-        'author',
-        'publisher',
-        'isbn',
-    )
-
-
 @admin.register(Review)
 class ReviewAdmin(admin.ModelAdmin):
 
@@ -124,7 +66,6 @@ class ReviewAdmin(admin.ModelAdmin):
     list_filter = (
         'rating',
         'is_approved',
-        'created_at',
     )
 
     search_fields = (
