@@ -32,8 +32,6 @@ Home | D&D Shop
     </div>
 
 </section>
-
-
 <!-- Product categories -->
 <section class="container my-5" id="categories">
 
@@ -43,70 +41,31 @@ Home | D&D Shop
 
     <div class="row g-4">
 
-        <!-- Dice -->
-        <div class="col-12 col-md-4">
-
-            <div class="card h-100 text-center shadow-sm p-3">
-
-                <div class="card-body">
-
-                    <h3 class="card-title">Dice</h3>
-
-                    <p class="card-text">
-                        Discover individual dice and complete dice sets
-                        for your next adventure.
-                    </p>
-
+        {% for category in categories %}
+            <div class="col-12 col-md-4">
+                <div class="card h-100 text-center shadow-sm p-3">
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="card-title">
+                            {{ category.name }}
+                        </h3>
+                        <p class="card-text">
+                            {{ category.description }}
+                        </p>
+                        <a href="{% url 'catalog:shop' %}"
+                           class="btn text-white btn-brand mt-auto">
+                            Explore {{ category.name }}
+                        </a>
+                    </div>
                 </div>
-
             </div>
 
-        </div>
-
-
-        <!-- Miniatures -->
-        <div class="col-12 col-md-4">
-
-            <div class="card h-100 text-center shadow-sm p-3">
-
-                <div class="card-body">
-
-                    <h3 class="card-title">Miniatures</h3>
-
-                    <p class="card-text">
-                        Explore heroes, monsters and fantasy terrain
-                        for your tabletop adventures.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Books -->
-        <div class="col-12 col-md-4">
-
-            <div class="card h-100 text-center shadow-sm p-3">
-
-                <div class="card-body">
-
-                    <h3 class="card-title">Books</h3>
-
-                    <p class="card-text">
-                        Discover rulebooks, adventures and campaign
-                        guides for players and Dungeon Masters.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
+        {% empty %}
+            <p class="text-center text-muted">
+                No categories are currently available.
+            </p>
+        {% endfor %}
     </div>
-
 </section>
+
 
 {% endblock %}
