@@ -51,8 +51,8 @@ Home | D&D Shop
                         <p class="card-text">
                             {{ category.description }}
                         </p>
-                        <a href="{% url 'catalog:shop' %}"
-                           class="btn text-white btn-brand mt-auto">
+                        <a href="{% url 'catalog:category' category.slug %}"
+                        class="btn text-white btn-brand mt-auto">
                             Explore {{ category.name }}
                         </a>
                     </div>

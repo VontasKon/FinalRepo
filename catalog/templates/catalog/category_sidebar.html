@@ -1,0 +1,46 @@
+
+<aside class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h5 mb-3">Categories</h2>
+        <nav aria-label="Product categories">
+            <div class="list-group list-group-flush">
+
+                <!--All-->
+                <a href="{% url 'catalog:shop' %}"
+                   class="list-group-item list-group-item-action
+                   {% if not selected_category %}active{% endif %}">
+
+                    All Products
+
+                </a>
+
+                {% for category in categories %}
+
+                    <!-- Main -->
+                    <a href="{% url 'catalog:category' category.slug %}"
+                       class="list-group-item list-group-item-action fw-bold
+                       {% if selected_category == category %}active{% endif %}">
+
+                        {{ category.name }}
+
+                    </a>
+
+                    <!--dsubcategorys -->
+                    {% for subcategory in category.subcategories.all %}
+
+                        <a href="{% url 'catalog:category' subcategory.slug %}"
+                           class="list-group-item list-group-item-action ps-4 small
+                           {% if selected_category == subcategory %}active{% endif %}">
+
+                            {{ subcategory.name }}
+
+                        </a>
+
+                    {% endfor %}
+
+                {% endfor %}
+
+            </div>
+        </nav>
+    </div>
+</aside>

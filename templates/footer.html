@@ -52,14 +52,28 @@
         <h6 class="text-uppercase small fw-bold mb-3">
           Product Categories
         </h6>
-        <ul class="list-unstyled small">
 
-          <li class="mb-2">Dice</li>
+<ul class="list-unstyled small">
+    <li class="mb-2">
+        <a class="link-light text-decoration-none"
+           href="{% url 'catalog:category' 'dice' %}">
+            Dice
+        </a>
+    </li>
+    <li class="mb-2">
+        <a class="link-light text-decoration-none"
+           href="{% url 'catalog:category' 'miniatures' %}">
+            Miniatures
+        </a>
+    </li>
+    <li class="mb-2">
+        <a class="link-light text-decoration-none"
+           href="{% url 'catalog:category' 'books' %}">
+            Books
+        </a>
+    </li>
+  </ul>
 
-          <li class="mb-2">Miniatures</li>
-
-          <li class="mb-2">Books</li>
-        </ul>
       </div>
     </div>
 
