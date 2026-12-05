@@ -54,6 +54,7 @@ Explore our D&D dice, miniatures and books.
 
         <!-- Products -->
         <div class="col-12 col-lg-9">
+            {% include "catalog/search_form.html" %}
             <h2 class="mb-3">
                 {% if selected_category %}
                     {{ selected_category.name }}
@@ -62,10 +63,17 @@ Explore our D&D dice, miniatures and books.
                 {% endif %}
             </h2>
 
-            <p class="text-muted">
-                {{ products|length }} products available
+            {% if form.errors %}
+                <div class="alert alert-warning" role="alert">
+                    Please correct the search form errors.
+                    Search and price filters have not been applied.
+                </div>
+            {% endif %}
+            <p class="text-muted" role="status">
+                {{ products|length }}
+                product{{ products|length|pluralize }} found
             </p>
-
+        
             <div class="row g-4">
                 {% for product in products %}
                     <div class="col-12 col-sm-6 col-xl-4">
@@ -144,8 +152,7 @@ Explore our D&D dice, miniatures and books.
 
                     <div class="col-12">
                         <div class="alert alert-secondary">
-                            No products are currently available
-                            in thi category.
+                            No products are currently available or match your criterions.
                         </div>
                     </div>
 

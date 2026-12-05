@@ -4,6 +4,8 @@ from django.db.models import Q
 from .models import Category, Product
 from analytics.services import record_product_view #hi
 
+from .forms import ProductSearchForm #
+
 def index(request):
 
     categories = Category.objects.filter(
@@ -34,12 +36,40 @@ def shop(request, category_slug=None):
         products = products.filter(
             Q(category=selected_category) | Q(category__parent=selected_category)
         )
+    form = ProductSearchForm(request.GET) #so a form is created that holds the search attributes. i chose GET instead of POST as we are not modifying the database
+    if form.is_valid(): #with validtaion on server side, if the constraints of forms.py have been established
+
+        query = form.cleaned_data['q']
+        min_price = form.cleaned_data['min_price'] #this follows your example, professor
+        max_price = form.cleaned_data['max_price']
+        if query: #seacrh by the name, descriptionn, or the category
+            products = products.filter(
+                Q(name__icontains=query) | #icontains does case insensitive search so we dont have to worry. In the midterm i had to turn everything in the text box into lowercase but this apporach is better
+                Q(description__icontains=query) | #combine diffrent conditions using OR (Q allows this) 
+                Q(category__name__icontains=query) |
+                Q(category__parent__name__icontains=query)
+            )
+
+ #minimum price filtering
+        if min_price is not None:
+            products = products.filter(
+                price__gte=min_price #G.T.E : Greater Than or Equal
+            )
+    #same for maxiumum
+        if max_price is not None:
+            products= products.filter(
+                price__lte=max_price # L.T.E = Less Than or Equal
+            )
     context = {
         'categories': categories,
         'products': products,
         'selected_category': selected_category,
+        'form' :form,
     }
     return render(request, 'catalog/shop.html', context)
+
+
+
 def product_detail(request, product_slug):
     product = get_object_or_404(
         Product.objects.select_related(

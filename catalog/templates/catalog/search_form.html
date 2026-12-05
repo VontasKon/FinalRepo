@@ -1,0 +1,91 @@
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+        <h2 class="h5 mb-3">
+            Search and Filter Products
+        </h2>
+        <form method="get"
+              action="{% if selected_category %}{% url 'catalog:category' selected_category.slug %}{% else %}{% url 'catalog:shop' %}{% endif %}">
+            <div class="row g-3">
+                <!-- Product search -->
+                <div class="col-12">
+                    <label for="{{ form.q.id_for_label }}"
+                           class="form-label">
+
+                        {{ form.q.label }}
+                    </label>
+                    {{ form.q }}
+                    <div class="text-danger small">
+                        {{ form.q.errors }}
+                    </div>
+                </div>
+
+
+                <!-- Minimum price -->
+                <div class="col-12 col-sm-6">
+                    <label for="{{ form.min_price.id_for_label }}"
+                           class="form-label">
+
+                        {{ form.min_price.label }}
+
+                    </label>
+
+                    {{ form.min_price }}
+
+                    <div class="text-danger small">
+                        {{ form.min_price.errors }}
+                    </div>
+                </div>
+
+
+                <!-- Maximum price -->
+                <div class="col-12 col-sm-6">
+
+                    <label for="{{ form.max_price.id_for_label }}"
+                           class="form-label">
+
+                        {{ form.max_price.label }}
+
+                    </label>
+
+                    {{ form.max_price }}
+
+                    <div class="text-danger small">
+                        {{ form.max_price.errors }}
+                    </div>
+                </div>
+
+                <!-- Form-level validation errors -->
+                {% if form.non_field_errors %}
+
+                    <div class="col-12 text-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+     
+                {% endif %}
+                <!-- Search and reset buttons -->
+                <div class="col-12">
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit"
+                                class="btn btn-brand text-white">
+                            Apply Filters
+
+                        </button>
+                        {% if selected_category %}
+                            <a href="{% url 'catalog:category' selected_category.slug %}"
+                               class="btn btn-outline-secondary">
+                                Reset
+                            </a>
+                        {% else %}
+                            <a href="{% url 'catalog:shop' %}"
+                               class="btn btn-outline-secondary">
+                                Reset
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
