@@ -19,10 +19,18 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static 
 
+
+#INTERNAL SERVER ERROR TEST - LEFT HERE ON PURPOSE TO SHOWCASE SOME TESTING PROCESS TO PROFESSOR
+#def test_error(request):
+#    raise Exception("Testing custom 500 page")
+#    path('test-error/', test_error), 
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('catalog.urls')),
     path('contact/', include('contact.urls')),
+    path('about/', include('about.urls')),
 ]
 
 

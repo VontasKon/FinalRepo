@@ -1,0 +1,87 @@
+
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'about/css/about.css' %}">
+{% endblock %}
+{% block content %}
+
+<!--header yes -->
+
+<section class="p-3 mb-4 text-white text-center site-hero">
+    <div class="container-fluid p-3">
+        <h1 class="display-5 fw-bold">
+            Our Team
+        </h1>
+        <p class="fs-5 mt-3">
+        We are a team of Dungeons & Dragons fans, playing together for years. We made this shop for
+        providing dice, miniatures and books for fellow players and DMs.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="container py-5">
+    <h2 class="text-center mb-4">
+        Members
+    </h2>
+    <div class="row g-4">
+        {% for employee in employees %}
+
+            <div class="col-12 col-sm-6">
+                <div class="card h-100 text-center shadow-sm p-3">
+
+                    {% if employee.image %}
+
+                        <img
+                            src="{{ employee.image.url }}"
+                            class="rounded-circle img-fluid mx-auto mb-3 employee-image"
+                            alt="{{ employee.name }}"
+                            loading="lazy">
+
+                    {% else %}
+
+                        <div class="text-center my-3">
+                            <i class="bi bi-person-circle display-1"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h4 class="card-title">
+                            {{ employee.name }}
+                        </h4>
+
+                        <p class="text-primary">
+                            {{ employee.position }}
+                        </p>
+
+                        <p class="card-text">
+                            {{ employee.description }}
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        {% empty %}
+            <p class="text-center text-muted">
+                Our team information will be available soon.
+            </p>
+        {% endfor %}
+    </div>
+</section>
+
+
+
+<hr>
+
+{% include "carousel.html" %}
+
+
+
+{% endblock %}
