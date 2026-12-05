@@ -1,0 +1,134 @@
+
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+Contact Us | D&D Shop
+{% endblock %}
+
+{% block content %}
+
+<!--page the header -->
+
+<section class="p-3 mb-4 text-white rounded-1 text-center site-hero">
+    <div class="container-fluid p-3">
+        <h1 class="display-5 fw-bold">
+            Contact Us
+        </h1>
+
+        <p class="fs-5 mt-3">
+            For any questions, fill out the form below.
+        </p>
+    </div>
+</section>
+
+
+<div class="container py-5">
+
+    <div class="row g-4">
+
+        <!--The Contact form-->
+
+        <div class="col-12 col-md-6">
+
+            <h2 class="h3 mb-4">
+                Send us a message
+            </h2>
+
+            <!--confirmation-->
+            {% for message in messages %}
+
+                <div class="alert alert-success"
+                     role="status">
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+            <form id="contactForm"
+                  method="post"
+                  action="{% url 'contact:contact' %}">
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                <div class="mb-3">
+
+                    <label for="name" class="form-label">
+                        Name
+                    </label>
+
+                    {{ form.name }}
+                    {{ form.name.errors }}
+
+                </div>
+
+
+                <!--e-mail-->
+
+                <div class="mb-3">
+
+                    <label for="email" class="form-label">
+                        Email
+                    </label>
+
+                    {{ form.email }}
+
+                    {{ form.email.errors }}
+
+                </div>
+
+
+                <!-- Subject -->
+
+                <div class="mb-3">
+
+                    <label for="subject" class="form-label">
+                        Subject
+                    </label>
+
+                    {{ form.subject }}
+
+                    {{ form.subject.errors }}
+
+                </div>
+
+
+                <!--message -->
+
+                <div class="mb-3">
+
+                    <label for="message" class="form-label">
+                        Message
+                    </label>
+
+                    {{ form.message }}
+                    {{ form.message.errors }}
+
+                </div>
+                <button type="submit"
+                        class="btn p-2 shadow text-white btn-brand">
+                    Send Message
+                </button>
+            </form>
+        </div>
+
+        <!--Da Map !!! -->
+        <div class="col-12 col-md-6">
+            <h2 class="h3 mb-4">
+                D&D Shop Location 
+            </h2>
+            {% include "map.html" with map_url=map_url map_title=map_title only %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'contact/js/contact.js' %}" defer></script>
+{% endblock %}

@@ -35,3 +35,15 @@
     background-color: #ff0400;
     border-color: #ff0400;
     color: white;}
+
+
+
+/* Django form validation errors */
+.errorlist {
+    color: var(--bs-danger-text-emphasis);
+    list-style: none;
+    padding-left: 0;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-size: 0.875rem; /* interesting unit that measures from the root element to automatically size*/
+}
