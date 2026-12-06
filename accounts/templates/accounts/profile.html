@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+
+<section class="p-3 text-white text-center site-hero">
+    <h1 class="display-5 fw-bold">
+        My Profile
+    </h1>
+</section>
+
+<section class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-lg p-4">
+                <h2 class="h4">Edit your Profile</h2>
+                <p>
+                    Account type:
+                    {{ user.get_role_display }}
+                </p>
+                <form method="post">
+                    {% csrf_token %}
+                    {% include "accounts/form_fields.html" %}
+                    <button type="submit"
+                            class="btn btn-brand text-white">
+                        Save Changes
+                    </button>
+                    <a href="{% url 'accounts:dashboard' %}"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

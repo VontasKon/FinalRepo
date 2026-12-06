@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+
+<section class="p-3 text-white text-center site-hero">
+    <h1 class="display-5 fw-bold">
+        Welcome, {{ user.first_name|default:user.username }}!
+    </h1>
+    <p>{{ user.get_role_display }} Dashboard</p>
+</section>
+
+<section class="container my-5">
+    <div class="row g-4">
+
+        <!-- Account information -->
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h2 class="h4">My Account</h2>
+                <p>Username: {{ user.username }}</p>
+                <p>Email: {{ user.email }}</p>
+                <p>Role: {{ user.get_role_display }}</p>
+                <a href="{% url 'accounts:profile' %}"
+                   class="btn btn-brand text-white">
+                    Edit Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- Personal activity -->
+
+        <div class="col-12 col-md-8">
+            <div class="card shadow-sm p-3 h-100">
+                <h2 class="h4">Recently Viewed Products</h2>
+                <ul class="list-group list-group-flush">
+
+                    {% for item in recent_views %}
+                        <li class="list-group-item">
+                            <a href="{% url 'catalog:product_detail' item.product.slug %}">
+                                {{ item.product.name }}
+                            </a>
+                            <div class="text-muted small">
+                                {{ item.viewed_at|date:"d M Y, H:i" }}
+                            </div>
+                        </li>
+
+                    {% empty %}
+                        <li class="list-group-item">
+                            You have not viewed any products yet.
+                        </li>
+                    {% endfor %}
+
+                </ul>
+                <a href="{% url 'catalog:shop' %}"
+                   class="btn btn-outline-secondary mt-3">
+                    Shop
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

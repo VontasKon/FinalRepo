@@ -31,6 +31,8 @@ urlpatterns = [
     path('', include('catalog.urls')),
     path('contact/', include('contact.urls')),
     path('about/', include('about.urls')),
+    path('accounts/', include('accounts.urls')),
+    path('analytics/', include('analytics.urls')),
 ]
 
 
