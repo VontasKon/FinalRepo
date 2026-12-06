@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block title %}
+Dice Roller | D&D Shop
+{% endblock %}
+{% block content %}
+
+<section class="p-3 mb-4 text-white text-center site-hero">
+    <div class="container-fluid p-3">
+        <h1 class="display-5 fw-bold">
+            Dice Roller
+        </h1>
+        <p class="fs-5 mt-3">
+            Forgot your dice? Roll here!
+        </p>
+
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="card bg-body-tertiary shadow rounded-3 p-4 text-center">
+        <h2 class="fw-bold mb-3">
+            D&D Dice Roller
+        </h2>
+        <p>Click a die to roll it!</p>
+
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+            <button type="button" id="rollD4" class="btn text-white btn-brand">D4</button>
+            <button type="button" id="rollD6" class="btn text-white btn-brand">D6</button>
+            <button type="button" id="rollD8" class="btn text-white btn-brand">D8</button>
+            <button type="button" id="rollD10" class="btn text-white btn-brand">D10</button>
+            <button type="button" id="rollD12" class="btn text-white btn-brand">D12</button>
+            <button type="button" id="rollD20" class="btn text-white btn-brand">D20</button>
+            <button type="button" id="rollD100" class="btn text-white btn-brand">Percentile</button>
+        </div>
+
+        <div aria-live="polite" aria-atomic="true">
+            <p id="diceResult" class="display-1 fw-bold my-3">
+                ?
+            </p>
+            <p id="diceMessage">
+                Your result will appear here.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'gameplay/js/dice.js' %}" defer></script>
+{% endblock %}

@@ -1,21 +1,19 @@
-
 from django.shortcuts import render, get_object_or_404
 from django.db.models import Q
 from .models import Category, Product
 from analytics.services import record_product_view #hi
-
+from .recommendations import get_top_products
 from .forms import ProductSearchForm #
 
 def index(request):
-
     categories = Category.objects.filter(
         parent__isnull=True
     ).order_by('name')
-
+    top_products = get_top_products(request.user)
     context = {
         'categories': categories,
+        'top_products': top_products,
     }
-
     return render(request, 'catalog/index.html', context)
 
 def shop(request, category_slug=None):

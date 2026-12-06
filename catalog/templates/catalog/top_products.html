@@ -1,0 +1,59 @@
+<section class="container my-5">
+
+    <h2 class="text-center mb-4">
+        Top 3 Products
+    </h2>
+
+    <p class="text-center mb-4">
+        Reccommended for you!
+    </p>
+
+    <div class="row g-4">
+        {% for product in top_products %}
+            <div class="col-12 col-md-4">
+                <div class="card h-100 shadow-sm">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             class="card-img-top product-image"
+                             alt="{{ product.name }}"
+                             loading="lazy">
+                    {% endif %}
+
+                    <div class="card-body d-flex flex-column text-center">
+
+                        <h3 class="h5 card-title">
+                            #{{ forloop.counter }} - {{ product.name }}
+                        </h3>
+
+                        <p class="text-muted">
+                            {{ product.category.name }}
+                        </p>
+
+                        <p class="card-text">
+                            {{ product.description|truncatewords:20 }}
+                        </p>
+
+                        <p class="fw-bold fs-5">
+                            €{{ product.price|floatformat:2 }}
+                        </p>
+
+                        <p class="text-muted small">
+                            {{ product.total_views }} views
+                        </p>
+
+                        <a href="{% url 'catalog:product_detail' product.slug %}"
+                           class="btn btn-brand text-white mt-auto">
+                            View Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        {% empty %}
+            <p class="text-center text-muted">
+                No products are currently available.
+            </p>
+
+        {% endfor %}
+    </div>
+</section>

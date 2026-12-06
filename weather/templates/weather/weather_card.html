@@ -1,0 +1,27 @@
+{% load static %}
+
+<section class="container my-5">
+    <div class="card bg-body-tertiary shadow rounded-3">
+        <div class="card-body text-center p-4"
+             id="weatherCard"
+             data-latitude="{{ latitude|default:'37.9593' }}"
+             data-longitude="{{ longitude|default:'23.7513' }}">
+            <h2 class="fw-bold mb-3">
+                THE WEATHER TODAY
+            </h2>
+            <p class="text-muted">
+                {{ location|default:"Athens, Greece" }}
+            </p>
+            <div aria-live="polite">
+                <h3 id="temperature">Loading...</h3>
+                <p id="weatherDescription" class="fs-5"></p>
+            </div>
+            <a href="https://open-meteo.com/"
+               rel="noopener noreferrer"
+               target="_blank">
+                Open-Meteo
+            </a>
+        </div>
+    </div>
+</section>
+<script src="{% static 'weather/js/weather.js' %}" defer></script>

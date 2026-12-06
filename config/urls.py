@@ -33,6 +33,7 @@ urlpatterns = [
     path('about/', include('about.urls')),
     path('accounts/', include('accounts.urls')),
     path('analytics/', include('analytics.urls')),
+    path('dice-roller/', include('gameplay.urls')),
 ]
 
 

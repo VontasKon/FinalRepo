@@ -47,12 +47,17 @@
         <li class="nav-item">
           <a class="nav-link"
             href="{% url 'contact:contact' %}">Contact
-
           </a>
         </li>
-        <!-- Dice Roller link will be added later -->
 
+      <li class="nav-item">
+          <a class="nav-link"
+            href="{% url 'gameplay:dice_roller' %}">
+              Online Dice Roller
+          </a>
+      </li>
 
+      
 {% if user.is_authenticated %}
     <li class="nav-item">
         <a class="nav-link"
@@ -68,8 +73,8 @@
             {% csrf_token %}
 
             <button type="submit"
-                    class="nav-link">
-                Logout
+                    class="nav-link text-danger">
+                Log Out
             </button>
         </form>
     </li>
@@ -77,9 +82,9 @@
 {% else %}
 
     <li class="nav-item">
-        <a class="nav-link"
+        <a class="nav-link text-primary"
            href="{% url 'accounts:login' %}">
-            Login
+            Log In
         </a>
     </li>
 
