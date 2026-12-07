@@ -4,6 +4,7 @@ from .models import Category, Product
 from analytics.services import record_product_view #hi
 from .recommendations import get_top_products
 from .forms import ProductSearchForm #
+from orders.models import CartItem
 
 def index(request):
     categories = Category.objects.filter(
@@ -80,8 +81,20 @@ def product_detail(request, product_slug):
     # Record successful product page visits
     if request.method == 'GET':
         record_product_view(request, product)
+
+    cart_quantity = 0
+    if request.user.is_authenticated:
+        cart_item = CartItem.objects.filter(
+            cart__user=request.user,
+            product=product
+        ).first()
+        if cart_item:
+            cart_quantity = cart_item.quantity
+
+
     context = {
-        'product': product,}
+        'product': product,
+        'cart_quantity': cart_quantity,}
     return render(
         request,
         'catalog/product_detail.html',

@@ -34,6 +34,7 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('analytics/', include('analytics.urls')),
     path('dice-roller/', include('gameplay.urls')),
+    path('orders/', include('orders.urls')),
     path('management/', include('management.urls')),
 ]
 

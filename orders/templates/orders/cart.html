@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+
+<section class="p-3 text-white text-center site-hero">
+    <h1 class="display-5 fw-bold">Shopping Cart</h1>
+    <p>Prepare for your next adventure.</p>
+</section>
+
+<section class="container my-5">
+
+    {% for message in messages %}
+        <div class="alert alert-info">
+            {{ message }}
+        </div>
+    {% endfor %}
+    {% if items %}
+
+        <div class="table-responsive">
+
+            <table class="table table-striped align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% for item in items %}
+
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>€{{ item.product.price }}</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <form method="post"
+                                        action="{% url 'orders:decrease_quantity' item.product.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="source" value="cart">
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm"
+                                                aria-label="Remove one">
+                                            -
+                                        </button>
+                                    </form>
+                                    <span>{{ item.quantity }}</span>
+                                    {% if item.product.is_active and item.quantity < item.product.stock %}
+                                        <form method="post"
+                                            action="{% url 'orders:add_to_cart' item.product.id %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="source" value="cart">
+                                            <button type="submit"
+                                                    class="btn btn-brand text-white btn-sm"
+                                                    aria-label="Add one">
+                                                +
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td>€{{ item.subtotal }}</td>
+
+                            <td>
+                                <form method="post"
+                                      action="{% url 'orders:remove_from_cart' item.id %}">
+                                    {% csrf_token %}
+                                    <button class="btn btn-danger btn-sm">
+                                        Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="text-end">
+            Total: €{{ total|floatformat:2 }}
+        </h3>
+
+    {% else %}
+        <p>Your shopping cart is empty.</p>
+    {% endif %}
+    <a href="{% url 'catalog:shop' %}"
+       class="btn btn-brand text-white">
+        Continue Shopping
+    </a>
+</section>
+{% endblock %}

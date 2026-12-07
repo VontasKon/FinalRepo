@@ -113,7 +113,13 @@
         </a>
     </li>
 {% endif %}
-        <!-- Shopping Cart link will be added later -->
+
+<li class="nav-item">
+    <a class="nav-link"
+       href="{% url 'orders:cart' %}">
+        Your Cart
+    </a>
+</li>
 
       </ul>
       <button class="btn btn-outline-secondary ms-lg-3 mt-2 mt-lg-0"

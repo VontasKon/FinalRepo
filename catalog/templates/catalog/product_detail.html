@@ -148,6 +148,66 @@
                         </p>
                     {% endif %}
 
+                {% for message in messages %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+
+                {% if user.is_authenticated %}
+
+                    <div class="my-3 d-flex align-items-center gap-3 flex-wrap">
+
+                        {% if product.stock > 0 %}
+
+                            <form method="post"
+                                action="{% url 'orders:add_to_cart' product.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn btn-brand text-white">
+                                    Add to Cart
+                                </button>
+
+                            </form>
+
+                        {% else %}
+                            <p class="text-muted">Out of stock</p>
+                        {% endif %}
+
+                        <span class="badge bg-secondary fs-6">
+                            {{ cart_quantity }} in cart
+                        </span>
+
+                        {% if cart_quantity > 0 %}
+
+                            <form method="post"
+                                action="{% url 'orders:decrease_quantity' product.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger">
+                                    Remove
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                {% else %}
+
+                    <a href="{% url 'accounts:login' %}"
+                        class="btn btn-brand text-white my-3">
+                        Login to Purchase
+                    </a>
+
+                {% endif %}
+
                     <hr>
 
                     <h3 class="h5">
