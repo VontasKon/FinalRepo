@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'accounts' ,
     'about',
     'weather',
+    'management', 
     'catalog' ,
     'orders' ,
     'contact' ,

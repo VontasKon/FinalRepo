@@ -105,6 +105,14 @@
         </a>
     </li>
 {% endif %}
+{% if user.is_administrator %}
+    <li class="nav-item">
+        <a class="nav-link text-danger fw-bold"
+           href="{% url 'management:index' %}">
+            Admin Panel
+        </a>
+    </li>
+{% endif %}
         <!-- Shopping Cart link will be added later -->
 
       </ul>
