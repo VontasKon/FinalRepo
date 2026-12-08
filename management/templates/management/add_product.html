@@ -1,45 +1,68 @@
 {% extends "layout.html" %}
 {% block title %}
-Administration Panel | D&D Shop
+Administration Panel
 {% endblock %}
-
-
 {% block content %}
+
 <section class="p-3 mb-4 text-white text-center site-hero">
     <div class="container-fluid p-3">
         <h1 class="display-5 fw-bold">
             Administration Panel
         </h1>
         <p class="fs-5 mt-3">
-            Add new products to the D&D Shop.
+            Manage products and employees of the D&D Shop.
         </p>
     </div>
 </section>
-
-
 <section class="container my-5">
-    <div class="card shadow-sm bg-body-tertiary p-4">
-        <h2 class="mb-4">Add a New Product</h2>
-        {% for message in messages %}
-            <div class="alert alert-success" role="status">
-                {{ message }}
+    {% for message in messages %}
+        <div class="alert alert-success" role="status">
+            {{ message }}
+        </div>
+    {% endfor %}
+    <div class="row g-4">
+        <!-- Add Product -->
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm bg-body-tertiary p-4">
+                <h2 class="mb-4">Add a New Product</h2>
+                <form method="post"
+                      enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden"
+                           name="add_product"
+                           value="1">
+                    {{ form.as_p }}
+                    <button type="submit"
+                            class="btn text-white btn-brand">
+                        Add Product
+                    </button>
+                    <a href="{% url 'catalog:shop' %}"
+                       class="btn btn-secondary">
+                        View Shop
+                    </a>
+                </form>
             </div>
-        {% endfor %}
-        <form method="post"
-              enctype="multipart/form-data">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit"
-                    class="btn text-white btn-brand">
-                Add Product
-            </button>
-            <a href="{% url 'catalog:shop' %}"
-               class="btn btn-secondary">
-                View Shop
-            </a>
-        </form>
-    </div>
+        </div>
 
+        <!-- Add Employee -->
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm bg-body-tertiary p-4">
+                <h2 class="mb-4">Add a New Employee</h2>
+                <form method="post"
+                      enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden"
+                           name="add_employee"
+                           value="1">
+                    {{ employee_form.as_p }}
+                    <button type="submit"
+                            class="btn text-white btn-brand">
+                        Add Employee
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
     {% if user.is_staff %}
         <div class="text-center mt-4">
             <a href="{% url 'admin:index' %}"

@@ -1,0 +1,169 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+
+<section class="p-3 text-white text-center site-hero">
+    <h1 class="display-5 fw-bold">Checkout</h1>
+    <p>Complete your next adventure.</p>
+</section>
+
+<section class="container my-5">
+
+    <form method="post" id="checkoutForm">
+        {% csrf_token %}
+
+        <div class="row g-4">
+
+            <!-- Delivery information -->
+
+            <div class="col-12 col-md-7">
+
+                <div class="card shadow-sm p-4">
+
+                    <h2 class="h4 mb-4">
+                        Delivery Information
+                    </h2>
+
+                    {{ form.as_p }}
+
+                </div>
+
+            </div>
+
+            <!-- Order summary -->
+
+            <div class="col-12 col-md-5">
+
+                <div class="card shadow-sm p-4 mb-4">
+
+                    <h2 class="h4 mb-3">
+                        Order Summary
+                    </h2>
+
+                    <ul class="list-group list-group-flush">
+
+                        {% for item in items %}
+
+                            <li class="list-group-item
+                                       d-flex
+                                       justify-content-between">
+
+                                <span>
+                                    {{ item.product.name }}
+                                    {{ item.quantity }}
+                                </span>
+
+                                <span>
+                                    €{{ item.subtotal|floatformat:2 }}
+                                </span>
+
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+                    <hr>
+                    <p class="d-flex justify-content-between">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </p>
+                    <h3 class="h5 d-flex
+                               justify-content-between">
+                        <span>Total</span>
+                        <span>
+                            €{{ total|floatformat:2 }}
+                        </span>
+                    </h3>
+                </div>
+
+                <!-- Simulated payment -->
+                <!-- Simulated payment -->
+
+                <div class="card shadow-sm p-4">
+
+                    <h2 class="h4 mb-3">Card Payment</h2>
+
+                    <div class="mb-3">
+
+                        <label for="cardName" class="form-label">
+                            Cardholder Name
+                        </label>
+
+                        <input type="text"
+                            class="form-control shadow-sm"
+                            id="cardName"
+                            maxlength="100"
+                            autocomplete="off"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="cardNumber" class="form-label">
+                            Card Number
+                        </label>
+
+                        <input type="text"
+                            class="form-control shadow-sm"
+                            id="cardNumber"
+                            placeholder="0000 0000 0000 0000"
+                            inputmode="numeric"
+                            maxlength="19"
+                            autocomplete="off"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="cardCVV" class="form-label">
+                            CVV
+                        </label>
+
+                        <input type="password"
+                            class="form-control shadow-sm"
+                            id="cardCVV"
+                            placeholder="000"
+                            inputmode="numeric"
+                            maxlength="3"
+                            autocomplete="off"
+                            required>
+
+                    </div>
+
+                    <div id="paymentError"
+                        class="alert alert-danger d-none"
+                        role="alert">
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-brand text-white w-100">
+
+                        Pay €{{ total|floatformat:2 }} (Demo)
+
+                    </button>
+
+                    <a href="{% url 'orders:cart' %}"
+                    class="btn btn-outline-secondary w-100 mt-2">
+
+                        Back to Cart
+
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'orders/js/checkout.js' %}"
+        defer></script>
+
+{% endblock %}

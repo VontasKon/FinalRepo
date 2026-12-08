@@ -3,8 +3,11 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib import messages
 from catalog.models import Product
-from .models import Cart, CartItem
-
+from .models import Cart, CartItem, Order, OrderItem
+from .forms import CheckoutForm
+from django.db.models import F 
+from decimal import Decimal
+from django.db import transaction
 @login_required
 def cart(request):
     cart, created = Cart.objects.get_or_create(
@@ -88,3 +91,122 @@ def decrease_quantity(request, product_id):
         'catalog:product_detail',
         product_slug=product.slug
     )
+
+
+
+
+
+
+#SHOPPING XART checkout
+
+@login_required
+def checkout(request):
+    cart, created = Cart.objects.get_or_create(
+        user=request.user
+    )
+
+    items = cart.items.select_related('product')
+
+    if not items.exists():
+        messages.error(
+            request,
+            'Your shopping cart is empty.'
+        )
+        return redirect('orders:cart')
+
+    total = sum(
+        (item.subtotal for item in items),
+        Decimal('0.00')
+    )
+
+    if request.method == 'POST':
+        form = CheckoutForm(request.POST)
+        if form.is_valid():
+            try:
+                with transaction.atomic():
+
+                    locked_cart = Cart.objects.select_for_update().get(
+                        id=cart.id
+                    )
+
+                    checkout_items = list(
+                        locked_cart.items.select_for_update()
+                        .order_by('product_id')
+                    )
+
+                    if not checkout_items:
+                        raise ValueError(
+                            'Your shopping cart is empty.'
+                        )
+
+                    order = form.save(commit=False)
+                    order.user = request.user
+                    order.status = Order.Status.PAID
+                    order.subtotal = Decimal('0.00') #we do not wqant rounding errors when dealing with money, so i used decimal instead of the floating point
+                    order.shipping_cost = Decimal('0.00')
+                    order.total = Decimal('0.00')
+                    order.save()
+
+                    for item in checkout_items:
+
+                        product = Product.objects.select_for_update().get(
+                            id=item.product_id
+                        )
+
+                        updated = Product.objects.filter(
+                            id=product.id,
+                            is_active=True,
+                            stock__gte=item.quantity
+                        ).update(
+                            stock=F('stock') - item.quantity
+                        )
+
+                        if updated != 1:
+                            raise ValueError(
+                                f'Insufficient stock or unavailable '
+                                f'product: {product.name}'
+                            )
+
+                        OrderItem.objects.create(
+                            order=order,
+                            product=product,
+                            product_name=product.name,
+                            unit_price=product.price,
+                            quantity=item.quantity
+                        )
+
+                        order.subtotal += (
+                            product.price * item.quantity
+                        )
+
+                    order.total = (
+                        order.subtotal + order.shipping_cost
+                    )
+
+                    order.save()
+
+                    locked_cart.items.filter(
+                        id__in=[
+                            item.id for item in checkout_items
+                        ]
+                    ).delete()
+            except ValueError as error:
+                messages.error(request, str(error))
+                return redirect('orders:cart')
+            messages.success(
+                request,
+                f'Simulated card payment successful! '
+                f'Order #{order.id} has been placed.'
+            )
+            return redirect('accounts:dashboard')
+    else:
+        form = CheckoutForm(initial={
+            'full_name': request.user.get_full_name(),
+            'email': request.user.email,
+        })
+
+    return render(request, 'orders/checkout.html', {
+        'form': form,
+        'items': items,
+        'total': total,
+    })

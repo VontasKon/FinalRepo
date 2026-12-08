@@ -1,9 +1,8 @@
-
 {% extends "layout.html" %}
 {% load static %}
 
 {% block title %}
-Contact Us | D&D Shop
+Contact Us
 {% endblock %}
 
 {% block content %}
@@ -26,7 +25,6 @@ Contact Us | D&D Shop
 <div class="container py-5">
 
     <div class="row g-4">
-
         <!--The Contact form-->
 
         <div class="col-12 col-md-6">
@@ -55,58 +53,43 @@ Contact Us | D&D Shop
                 {{ form.non_field_errors }}
 
                 <div class="mb-3">
-
                     <label for="name" class="form-label">
                         Name
                     </label>
 
                     {{ form.name }}
                     {{ form.name.errors }}
-
                 </div>
 
 
                 <!--e-mail-->
 
                 <div class="mb-3">
-
                     <label for="email" class="form-label">
                         Email
                     </label>
-
                     {{ form.email }}
-
                     {{ form.email.errors }}
-
                 </div>
 
 
                 <!-- Subject -->
-
                 <div class="mb-3">
-
                     <label for="subject" class="form-label">
                         Subject
                     </label>
-
                     {{ form.subject }}
-
                     {{ form.subject.errors }}
-
                 </div>
 
 
                 <!--message -->
-
                 <div class="mb-3">
-
                     <label for="message" class="form-label">
                         Message
                     </label>
-
                     {{ form.message }}
                     {{ form.message.errors }}
-
                 </div>
                 <button type="submit"
                         class="btn p-2 shadow text-white btn-brand">

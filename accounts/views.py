@@ -51,8 +51,14 @@ def dashboard(request):
     ).filter(
         product__is_active=True
     ).order_by('-viewed_at')[:5]
+
+    orders=request.user.orders.prefetch_related(
+        'items'
+    ).order_by('-created_at')
+
     context = {
         'recent_views': recent_views,
+        'orders' : orders,
     }
     return render(
         request,
