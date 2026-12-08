@@ -193,11 +193,6 @@ def checkout(request):
             except ValueError as error:
                 messages.error(request, str(error))
                 return redirect('orders:cart')
-            messages.success(
-                request,
-                f'Simulated card payment successful! '
-                f'Order #{order.id} has been placed.'
-            )
             return redirect('accounts:dashboard')
     else:
         form = CheckoutForm(initial={

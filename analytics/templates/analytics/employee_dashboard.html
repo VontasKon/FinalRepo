@@ -1,18 +1,14 @@
 {% extends "layout.html" %}
 {% block title %}Employee Analytics{% endblock %}
 {% block content %}
-
 <section class="p-3 text-white text-center site-hero">
     <h1 class="display-5 fw-bold">
         Employee Analytics
     </h1>
-    <p>Product popularity and customer interest.</p>
+    <p>Product popularity, sales and customer activity.</p>
 </section>
-
 <section class="container my-5">
-
     <h2>Most Viewed Products</h2>
-
     <div class="table-responsive">
         <table class="table table-bordered table-hover">
             <thead>
@@ -21,7 +17,6 @@
                     <th scope="col">Total Views</th>
                 </tr>
             </thead>
-
             <tbody>
 
                 {% for product in popular_products %}
@@ -41,4 +36,61 @@
     </div>
 </section>
 
+<section class="container my-5">
+    <h2>Top Selling Products</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Total Units Sold</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in top_selling_products %}
+                    <tr>
+                        <td>{{ product.product__name }}</td>
+                        <td>{{ product.total_sold }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2">
+                            No product sales recorded yet.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="container my-5">
+    <h2>Top Customers</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Total Orders</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in top_customers %}
+
+                    <tr>
+                        <td>{{ customer.user__username }}</td>
+                        <td>{{ customer.total_orders }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2">
+                            No customer orders recorded yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
 {% endblock %}
