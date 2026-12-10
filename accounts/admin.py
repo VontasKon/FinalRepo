@@ -3,15 +3,15 @@ from django.contrib.auth.admin import UserAdmin
 from .models import User
 
 
-@admin.register(User)
-class CustomUserAdmin(UserAdmin):
-    fieldsets = UserAdmin.fieldsets + (
+@admin.register(User) #register the custom user model on django
+class CustomUserAdmin(UserAdmin): #use the existing django functionality
+    fieldsets = UserAdmin.fieldsets + ( website role section
         ('Website Role', {
-            'fields': ('role',)
+            'fields': ('role',) 
         }),
     )
 
-    list_display = (
+    list_display = ( 
         'username',
         'email',
         'first_name',
@@ -21,7 +21,7 @@ class CustomUserAdmin(UserAdmin):
         'is_active',
     )
 
-    list_filter = (
+    list_filter = ( 
         'role',
         'is_staff',
         'is_active',
