@@ -5,7 +5,7 @@ from .models import User
 
 @admin.register(User) #register the custom user model on django
 class CustomUserAdmin(UserAdmin): #use the existing django functionality
-    fieldsets = UserAdmin.fieldsets + ( website role section
+    fieldsets = UserAdmin.fieldsets + ( #website role section
         ('Website Role', {
             'fields': ('role',) 
         }),
